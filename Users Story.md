@@ -72,7 +72,7 @@ Tâches :
 - Ajout du nommage de la machine dans le déploiement de plusieurs Windows server 2022 avec un playbook (AD-Equipe1, AD-Equipe2, etc ...)
 
 Test d'acceptations :
-- En tant qu'administrateur je souhaite que mon playbook soit capable de déploié plusieurs Windows Server 2022 en un déploiement.
+- En tant qu'administrateur je souhaite que mon playbook soit capable de déployer plusieurs Windows Server 2022 en un déploiement.
 - En tant qu'administrateur je souhaite que mes machines Windows aille chacune leurs IP dans leurs réseau (Ex : Equipe 1 = 192.168.1.10, Equipe 2 = 192.168.2.10, etc ...).
 -  En tant qu'administrateur je souhaite que mes machines Windows soit nommé différemment (Ex: AD-Equipe1, AD-Equipe2, etc ...)
 ## User Story 8 : Modification du second playbook pour ajouter le rôle AD et DHCP (For multiple User)
