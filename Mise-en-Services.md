@@ -54,3 +54,19 @@ sudo apt install openssh-server
 ```
 
 ## Install Ansible
+
+Documentation : 
+- https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html
+
+Installation du paquet pip :
+```
+sudo apt install pip
+```
+Installation d'Ansible :
+```
+pip install ansible
+```
+Upgrade Ansible :
+```
+pip install pip --upgrade
+```
