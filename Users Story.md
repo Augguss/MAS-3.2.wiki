@@ -39,6 +39,7 @@ Tâches :
 - Déploiement d'un Windows server 2022 vierge avec un playbook
 - Ajout d'une adresse IP fixe dans la config du Windows server avec un playbook
 - Ajout du nom de la machine dans le déploiement Windows server 2022 avec un playbook (Ex: AD-Equipe1)
+- Créer un template
 
 Test d'acceptations :
 - En tant qu'administrateur je souhaite avoir un playbook qui est capable d'installer une machine Windows Server 2022.
@@ -84,10 +85,5 @@ Tâches :
 Test d'acceptations :
 - En tant qu'administrateur réseau je souhaite que les pools DHCP soit dans un réseau différent.
 - En tant qu'administrateur réseau je souhaite que mes domaines soit tous différents.
-## User Story 9 : Création d'un playbook en fonction d'infrastructure de différents modules
 
-> Reste a définir
-
-- SEC
-- DEPL
-- ...
+## User Story 9 : Créer une machine Client

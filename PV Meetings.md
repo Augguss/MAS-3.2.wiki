@@ -42,5 +42,22 @@ To Do after Meeting
 ```
 
 ---
+### 29.01.2024
 
+```
+Parler avec M.Willamoz, PO de MAS3.2.
+Méthodoligie d'approche pour les user story, refaire un sorte de schéma de flux pour les étapes.
+
+Etapes :
+- Schémas
+- Proxmox VMWare
+- Ansible Proxmox VM
+- Deploy WinServer 2022 avec IP fixe et 0 service, utilisé pour le template
+- Deploy Client IP fixe
+- Playbook Server v1.0 : WinServer 2022 avec IP fixe et WIN.RM setup
+- Playbook Client v1.0 : Windows 10 20H2 ou autre IP fixe
+- Playbook Server v1.1 : WinServer 2022 avec IP fixe et ajouter AD/DHCP/DNS
+- Playbook Client v1.1 : Windows Client avec IP DHCP
+
+```
 
