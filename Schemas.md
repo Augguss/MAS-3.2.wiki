@@ -9,7 +9,7 @@ OLD:
 
 
 
-actual:
+Actual:
 
 ![schema_resau](./assets/schema_resau.png)
 
