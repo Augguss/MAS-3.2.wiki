@@ -60,7 +60,7 @@ WIN.RM setup
 
 ```
 
-
+---
 ### 05.02.2024
 ```
 Review Workflow
@@ -75,3 +75,4 @@ Windows Client : Dans le domaine avec user + outils RSAT
 User Story Config AD/DHCP a ajouter
 1 playbook par service, testé 1 a 1 et fusionés a la fin
 ```
+
