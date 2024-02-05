@@ -33,6 +33,8 @@ Test d'acceptations :
 - En tant qu'administrateur je souhaite pouvoir utiliser des outils de base sur Ansible (Sudo, config réseau)
 - En tant qu'administrateur je souhaite pouvoir tester la configuration Ansible avec un playbook générique (Create machine linux avec un service)
 
+
+---
 ## User Story 4 : Création d'un playbook pour le déploiement d'un Windows Server 2022 (For single User)
 
 Tâches :
@@ -87,3 +89,11 @@ Test d'acceptations :
 - En tant qu'administrateur réseau je souhaite que mes domaines soit tous différents.
 
 ## User Story 9 : Créer une machine Client
+
+## User Story 10 : Template Serveur/Client
+
+Tests d'acceptations :
+- En tant que .. avoir connexion internet
+- IP
+- RSAT
+- 

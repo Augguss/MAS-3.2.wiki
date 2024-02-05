@@ -52,12 +52,26 @@ Etapes :
 - Schémas
 - Proxmox VMWare
 - Ansible Proxmox VM
-- Deploy WinServer 2022 avec IP fixe et 0 service, utilisé pour le template
+- Créer WinServer 2022 avec IP fixe et AD,DHCP,DNS service pas configurés, utilisé pour le template
+WIN.RM setup
 - Deploy Client IP fixe
-- Playbook Server v1.0 : WinServer 2022 avec IP fixe et WIN.RM setup
-- Playbook Client v1.0 : Windows 10 20H2 ou autre IP fixe
-- Playbook Server v1.1 : WinServer 2022 avec IP fixe et ajouter AD/DHCP/DNS
-- Playbook Client v1.1 : Windows Client avec IP DHCP
+- Playbook Server v1.0 : WinServer 2022 avec IP fixe cloné depuis le template
+- Playbook Client v1.0 : Windows 10 20H2 ou autre IP fixe cloné depuis le template
 
 ```
 
+
+### 05.02.2024
+```
+Review Workflow
+Modifié ^
+
+Clone lié pour un déploiement plus rapide
+
+Connecté avec RDP sur machine client avec RSAT, 
+Windows Core : 1 AD, DHCP Service, 
+Windows Client : Dans le domaine avec user + outils RSAT
+
+User Story Config AD/DHCP a ajouter
+1 playbook par service, testé 1 a 1 et fusionés a la fin
+```
