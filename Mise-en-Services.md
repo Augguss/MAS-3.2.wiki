@@ -1,6 +1,42 @@
 Documents de mise en service du projet.
 
 # Installation d'un Proxmox
+
+Une fois que l'installation est lancé un assistant va apparaître, on peut accepter la licence sans problème.
+
+![installproxmox](assets/Installproxmox1.png)
+
+On choisi le disque dur sur laquelle on souhaite installer l'os proxmox :
+
+![installproxmox2](assets/Installproxmox2.png)
+
+Pour ce qui est de la configuration du temps et de la zone il faut mettre les paramètres suivant :
+- Switzerland
+- Europe/Zurich
+- Swiss-French
+
+![installproxmox3](assets/Installproxmox3.png)
+
+Pour ce qui est de la configuration du réseau il faut mettre :
+- Management interface : *Votre carte ethernet qui est connecté au WAN
+- FQDN : MAS.local
+- IP Adress : 10.0.0.10/24
+- Gateway : 10.0.0.2
+- DNS Server : 10.0.0.2
+
+![installproxmox4](assets/Installproxmox4.png)
+
+Une fois tous les paramètres configurer on peut ppuyer sur install :
+
+![installproxmox](assets/Installproxmox5.png)
+
+On peut ensuite accéder a notre interface web grâce à l'ip qui est affiché à la fin de l'installation :
+
+![installproxmox](assets/Installproxmox6.png)
+
+Accès depuis le Web :
+
+![installproxmox](assets/Installproxmox7.png)
 # Installation d'Ansible
 
 ## Uploader son image Debian
