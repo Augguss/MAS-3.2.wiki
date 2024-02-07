@@ -9,7 +9,7 @@ Tâches :
 Test d'acceptations :
 - En tant qu'administrateur réseau je souhaite pouvoir visualiser mon infrastructure grâce un schéma logique.
 - En tant qu'administrateur réseau je souhaite pouvoir consulter une liste de toutes mes IP disponible et savoir lesquelles sont utilisé pour quoi.
-## User Story 2 : Installations de Proxmox
+## User Story 2 : Installation de Proxmox
 
 Tâches :
 - Installation de Proxmox
@@ -34,37 +34,33 @@ Test d'acceptations :
 - En tant qu'administrateur je souhaite pouvoir tester la configuration Ansible avec un playbook générique (Create machine linux avec un service)
 
 ---
-## User Story 4 : Création d'un Template pour le déploiement d'un Windows Server 2022
+## User Story 4 : Création d'un Template Windows Server 2022
 
 Tâches :
-- Déploiement d'un Windows server 2022 vierge avec un playbook
-- Ajout d'une adresse IP fixe dans la config du Windows server 
-- Ajout du nom de la machine dans le déploiement Windows server 2022 (Ex: AD-Equipe1)
-- Template crée sur Proxmox
+- Déploiement d'un Windows server 2022
+- Ajout d'une adresse IP fixe dans la config du Windows server - NAT IP
 - Deploy Windows Remote Management - WIN.RM
+- Template crée sur Proxmox
 
 Test d'acceptations :
-- En tant qu'administrateur je souhaite avoir un playbook qui est capable d'installer une machine Windows Server 2022.
-- En tant qu'administrateur je souhaite que ma machine Windows server ai une IP fixe en 192.168.1.100
+- En tant qu'administrateur je souhaite avoir un template une machine Windows Server 2022.
+- En tant qu'administrateur je souhaite que ma machine Windows server ai une IP fixe en 10.0.0.XX
 - En tant qu'administrateur je souhaite que ma machine Windows server ai un masque de sous-réseau en /24
-- En tant qu'administrateur je souhaite que ma machine Windows server ai une gateway en 192.168.1.1
-- En tant qu'administrateur je souhaite que ma machine Windows soit nommé AD-Equipe1
+- En tant qu'administrateur je souhaite que ma machine Windows server ai une gateway en 10.0.0.2
 
-## User Story 5 : Création d'un Template pour le déploiement d'un Windows Client 22H2
+## User Story 5 : Création d'un Template Windows Client 22H2
 
 Tâches :
-- Déploiement d'un Windows Client 22H2
+- Déploiement d'un Windows Client 22H2 - NAT IP
 - Ajout d'une adresse IP fixe dans la config du Windows
-- Ajout du nom de la machine dans le déploiement Windows server 2022 avec un playbook (Ex: AD-Equipe1)
-- Template crée sur Proxmox
 - Deploy Windows Remote Management - WIN.RM
+- Template crée sur Proxmox
 
 Test d'acceptations :
-- En tant qu'administrateur je souhaite avoir un playbook qui est capable d'installer une machine Windows Server 2022.
-- En tant qu'administrateur je souhaite que ma machine Windows server ai une IP fixe en 192.168.1.110
+- En tant qu'administrateur je souhaite avoir un template une machine Windows Client 22H2
+- En tant qu'administrateur je souhaite que ma machine Windows server ai une IP fixe en 10.0.0.XX
 - En tant qu'administrateur je souhaite que ma machine Windows server ai un masque de sous-réseau en /24
-- En tant qu'administrateur je souhaite que ma machine Windows server ai une gateway en 192.168.1.1
-- En tant qu'administrateur je souhaite que ma machine Windows soit nommé AD-Equipe1
+- En tant qu'administrateur je souhaite que ma machine Windows server ai une gateway en 10.0.0.2
 
 ---
 
@@ -74,7 +70,10 @@ Tâches :
 - Tester la connectivité entre les 2 machines qui vont servir de Template
 
 Tests d'acceptations : 
-- En tant qu'administrateur je souhaite que la machine Windows serveur et Windows client communiquent par IP Serveur : 192.168.1.100 | IP Client : 192.168.1.110
+- En tant qu'administrateur je souhaite que la machine Windows serveur et Windows client communiquent par
+- IP Serveur 10.0.0.XX | IP Client : 10.0.0.XX
+- Modifier IP address pour un IP LAN et re-test
+- IP Serveur : 192.168.1.100 | IP Client : 192.168.1.110
 
 ## User Story 7 : Modification du playbook pour ajouter le rôle AD 
 
@@ -100,7 +99,7 @@ Test d'acceptations :
 
 Tâches :
 - Mettre en commun toute les playbook en 1 seul
-- Corriger les erreurs du yaml
+- Corriger les erreurs potentielles du YAML
 
 Tests d'acceptations : 
 - En tant qu'administrateur je souhaite que tout les playbooks soient mis en commun pour n'en faire que 1
