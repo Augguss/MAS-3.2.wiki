@@ -76,3 +76,36 @@ User Story Config AD/DHCP a ajouter
 1 playbook par service, testé 1 a 1 et fusionés a la fin
 ```
 
+---
+
+### 19.02.2024
+
+```
+Séparer en plusieurs cartes tout les "En tant que ..."
+Déplacer dans "Description"
+
+Tests d'acceptation niveau technicien
+1 schééma logique / 1 physique
+Pourquoi Schéma ? Voir IP, nom de machine, services, voir ports etc
+
+Template IP fixe, modifié après dans le playbook
+IP/Masque/GW - Fixe 1 seul test - Settings réseau fixe
+Ping depuis Ansible
+
+Clone machine template
+après powershell pour config
+
+Modification playbook role AD, dans le playbook template
+Installé dans le template mais pas configuré
+Configuré après dans le playbook avec powershell
+
+Test WinSRV après clone
+bon nom, ip, service ad, dhcp, installé : 2 user story 1 par service
+
+US Clone
+
+Modification du playbook pour AD/DHCP -> Dans le template 
+Configuration du rôle playbook -> New US
+
+```
+

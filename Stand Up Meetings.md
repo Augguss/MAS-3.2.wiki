@@ -6,10 +6,10 @@ SUM = Stand Up Meetings
 | DGS | User Story refaites  | User Story et Proxmox/Ansible Setup |
 | ARC | Install SRV Physique \| Install et Setup Proxmox Base | Install SRV Physique + Schéma |
 | DBY | Proxmox Setup | Proxmox/Ansible Setup |
-#### Semaine 4
+#### Semaine 19.02.2024
 
-| SUM |  |  |
+| SUM | Sprint 1 - 19.02.2024 |  |
 | ---- | ---- | ---- |
-| DGS |  |  |
-| ARC |  |  |
-| DBY |  |  |
+| DGS | IceScrum Update |  |
+| ARC | Proxmox Physique |  |
+| DBY | Setup Proxmox local avec ansible |  |
