@@ -106,3 +106,169 @@ Upgrade Ansible :
 pip install pip --upgrade
 ```
 
+## Setup Ansible
+#### Create API Token
+
+To generate an API Token for Proxmox in the Proxmox Web UI go to Datacenter -> Permissions -> API Token -> Add .
+
+![image-20240217185303311](assets/image-20240217185303311.png)
+
+```
+root@pam!API_MAS_Token
+6e6226a1-7921-49ac-9217-51ef0c6b5779
+(DGS Local Secret)
+```
+#### Keygen sur machine ansible
+
+```
+[Input]
+ssh-keygen
+
+[Output]
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/cpnv/.ssh/id_rsa):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/cpnv/.ssh/id_rsa
+Your public key has been saved in /home/cpnv/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:Pi8wbTZbSxPjy3dS0w4Ag3mJC1QI6H05vqg/uaCZ4dM cpnv@Ansible
+The key's randomart image is:
++---[RSA 3072]----+
+|   ..o.o.+ .     |
+|  .   o + =      |
+| . .   o o o     |
+|  . . + . o .    |
+|     o oS. o . . |
+|      +.= =   + .|
+|. o  o *o* + . + |
+|.* E+ . oo+ o . .|
+|+.oooo   ... o   |
++----[SHA256]-----+
+```
+
+#### Move Pub Key To Client 
+```
+Ansible Client = VM Proxmox
+
+[Input]
+ssh-copy-id root@10.0.0.10
+
+[Test]
+Test ssh root@10.0.0.10
+
+[OK]
+Ok if no password needed
+```
+
+#### Create inventory file
+```
+[inventory.cfg - Add file and content]
+
+[myhosts]
+10.0.0.10 ansible_user=root
+
+[Input]
+ansible myhosts -m ping -i inventory.cfg
+
+[Output]
+cpnv@Ansible:~$ ansible myhosts -m ping -i inventory.cfg
+10.0.0.10 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+cpnv@Ansible:~$
+
+```
+
+#### Check Ansible Installed Modules List
+```
+[Input]
+ansible-galaxy collection list
+
+[Output]
+cpnv@Ansible:~$ ansible-galaxy collection list
+
+# /home/cpnv/.local/lib/python3.9/site-packages/ansible_collections
+Collection                    Version
+----------------------------- -------
+amazon.aws                    6.5.0
+ansible.netcommon             5.3.0
+ansible.posix                 1.5.4
+...
+vyos.vyos                     4.1.0
+wti.remote                    1.0.5
+cpnv@Ansible:~$
+
+```
+
+#### Add Proxmoxer Module and Update
+```
+[ON PROXMOX VM]
+apt-get update
+apt install pip
+pip install proxmoxer
+```
+
+### Test Playbook on Proxmox
+```
+[Input]
+ansible-playbook playbook_test.yaml -i inventory.cfg
+```
+
+### Base Files
+
+##### playbook_test.yaml
+```yaml
+---
+- hosts: all
+  vars:
+    api_password: 'Pa$$w0rd'
+  tasks:
+  # Clone VM with source vmid and target newid and raw format
+  - name: List VMs on Host
+    community.general.proxmox_vm_info:
+      api_host: MAS
+      api_user: root@pam
+      api_password: Pa$$w0rd
+      api_token_id: root@pam!API_MAS_Token
+      api_token_secret: 6e6226a1-7921-49ac-9217-51ef0c6b5779
+      node: MAS
+```
+
+##### inventory.cfg
+```
+[myhosts]
+10.0.0.10 ansible_user=root
+```
+
+##### Ouput on succès
+```
+[Output]
+cpnv@Ansible:~$ ansible-playbook playbook_test.yaml -i inventory.cfg
+
+PLAY [all] *****************************************************************************************************************************************
+
+TASK [Gathering Facts] *****************************************************************************************************************************
+ok: [10.0.0.10]
+
+TASK [List VMs on Host] ****************************************************************************************************************************
+ok: [10.0.0.10]
+
+PLAY RECAP *****************************************************************************************************************************************
+10.0.0.10                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+cpnv@Ansible:~$
+
+*No Info about VM's*
+
+```
+
+
+
+
+
+
