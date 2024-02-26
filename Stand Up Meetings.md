@@ -14,3 +14,11 @@ SUM = Stand Up Meetings
 | ARC | Proxmox Physique | Schéma updates et tests local |
 | DBY | Setup Proxmox local avec ansible | Absent pour obligation administratives |
 
+#### Semaine 26.02.2024
+
+| SUM | Sprint 2 - 26.02.2024                               | Sprint 2 - |
+| --- | --------------------------------------------------- | ---------- |
+| DGS | IceScrum Work + Tests Ansible change IP after clone |            |
+| ARC | Config Template + Config Début Recherches DHCP      |            |
+| DBY | Config Template + Clones                            |            |
+

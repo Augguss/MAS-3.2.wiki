@@ -109,3 +109,26 @@ Configuration du rôle playbook -> New US
 
 ```
 
+---
+
+### 26.02.2024
+
+```
+Ajouter cartes dans le backlog, entre 4 sprint
+Wifi comme pour MAS to add
+
+Sprint 1 : 
+Install Proxmox
+
+Sprint 2 : 
+Install Ansible
+Templates Serveur et Client
+
+Réseau déploiement avec IP Fixe
+A la fin du playbook on change l'IP fixe avec un nouvelle IP, meme pour Client
+
+US pour Sprint 2 : 4,5,6,12,13
+
+A la fin de semaine, bien d'avoir les template ok et un clonage qui ce ping avec les IP du HostOnly
+
+```
