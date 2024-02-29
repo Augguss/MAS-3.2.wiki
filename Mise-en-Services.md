@@ -213,12 +213,19 @@ apt install pip
 pip install proxmoxer
 ```
 
-### Test Playbook on Proxmox
+### Test : Launch Playbook on Proxmox
+
 ```
+Proxmox is the Ansible Host/Client
+
 [Input]
 ansible-playbook playbook_test.yaml -i inventory.cfg
 ```
 
+### Test Ping Ansible Hosts with Inventory File
+```
+ansible myhosts -m ping -i inventory.cfg
+```
 ### Base Files
 
 ##### playbook_test.yaml
@@ -267,7 +274,172 @@ cpnv@Ansible:~$
 
 ```
 
+## Setup Windows Clients
 
+### Windows Server
+> Setup before making it a template
 
+#### Setup IP Config PowerShell
+
+```
+Get-NetIPInterface | Format-Table
+
+# IP
+New-NetIPAddress -InterfaceIndex 12 -IPAddress 192.168.0.1 -PrefixLength 24 -DefaultGateway 192.168.0.5
+
+# DNS
+Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses ("10.0.0.1","10.0.0.2")
+```
+
+```
+[Remove Commands if needed]
+
+# Remove IP
+Remove-NetIPAddress -IPAddress 192.168.0.1 -DefaultGateway 192.168.0.5
+
+# Remove DNS
+Remove-NetRoute -NextHop "192.168.0.1"
+Set-DnsClientServerAddress -InterfaceIndex 12 -ResetServerAddresses
+```
+
+#### Firewall Management PowerShell
+##### Enable / Disable
+```
+[Firewall Status]
+Get-NetFirewallProfile | Format-Table Name, Enabled
+
+# Disable
+Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
+
+# Enable
+Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled True
+```
+
+##### Add Rule
+```
+# Add ICMPv4 Rule
+New-NetFirewallRule -Name 'ICMPv4'
+
+# Rule Status 
+Get-NetFirewallRule | Where-Object Name -Like 'ICMPv4'
+```
+
+#### Add SSH Service to Windows Server
+
+```
+Add-WindowsCapability -Online -Name OpenSSH.Server
+Set-Service sshd -StartupType Automatic
+Set-Service ssh-agent -StartupType Automatic
+Start-Service sshd
+Start-Service ssh-agent
+```
+
+##### Test SSH from Ansible VM to Windows
+```
+ssh Administrateur@10.0.0.12
+> Yes
+
+This will test if the SSH on Windows is working and adds the SSH Known Host Key to Ansible VM for future use
+```
+
+#### Add User "ansible" on Windows with PowerShell
+##### Properties
+```
+user : ansible 
+psw : Pa$$w0rd
+description : ansible user
+Options: enable 
+- `Password never expires` disable 
+- `User must change password at next logon
+- Add “ansible” user to “administrators” Group
+```
+
+##### PS Command
+```
+New-LocalUser -Name "ansible" -Password (ConvertTo-SecureString "Passw0rd123" -AsPlainText -Force) -Description "ansible user" -PasswordNeverExpires:$false -UserMayNotChangePassword:$true; Add-LocalGroupMember -Group "Administrateurs" -Member "ansible"
+```
+
+### Ansible Controler VM
+
+##### Install SSHPass
+```
+sudo apt install sshpass
+```
+
+##### Setup Inventory for Windows
+```
+cpnv@Ansible:~$ nano inventory.cfg
+
+[windows]
+WIN-OTM4ETEEIEM ansible_host=10.0.0.12
+[windows:vars]
+ansible_user=ansible
+ansible_password=Passw0rd123
+ansible_connection=ssh
+ansible_shell_type=cmd
+
+```
+
+##### Windows Playbook Test - Ping
+```
+cpnv@Ansible:~$ nano playbook_test.yaml
+
+---
+- hosts: windows
+  vars:
+    api_user: 'root@pam'
+    api_password: 'Pa$$w0rd'
+  tasks:
+  - name: win_ping module demo
+  hosts: windows
+  become: false
+  gather_facts: false
+  tasks:
+    - name: test connection
+      ansible.windows.win_ping:
+
+```
+
+```
+Execute command :
+ansible-playbook -i inventory.cfg playbook_test.yaml
+```
+
+```
+[Output]
+
+cpnv@Ansible:~$ ansible-playbook -i inventory.cfg playbook_test.yaml
+[WARNING]: While constructing a mapping from /home/cpnv/playbook_test.yaml, line 2, column 3, found a
+duplicate dict key (hosts). Using last defined value only.
+[WARNING]: While constructing a mapping from /home/cpnv/playbook_test.yaml, line 2, column 3, found a
+duplicate dict key (tasks). Using last defined value only.
+
+PLAY [windows] *******************************************************************************************
+
+TASK [test connection] ***********************************************************************************
+ok: [WIN-OTM4ETEEIEM]
+
+PLAY RECAP ***********************************************************************************************
+WIN-OTM4ETEEIEM            : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+---------------------------------------------------------------------------------------------
+
+```
+
+```
+Execute command with verbose for more details
+ansible-playbook -i inventory.cfg playbook_test.yaml -vvvv
+```
+
+```
+[Output with verbose will show ansible actions (ping,change hostname, ...)]
+
+changed: [WIN-OTM4ETEEIEM] => {
+    "changed": true,
+    "elapsed": 87,
+    "rebooted": true,
+    "unreachable": false
+}
+```
 
 
