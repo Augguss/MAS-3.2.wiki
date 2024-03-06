@@ -132,3 +132,18 @@ US pour Sprint 2 : 4,5,6,12,13
 A la fin de semaine, bien d'avoir les template ok et un clonage qui ce ping avec les IP du HostOnly
 
 ```
+
+---
+### 04.03.2024
+
+```
+Démo de l'état du srv physique + validation cartes
+Fin du sprint 2, début sprint 3
+
+Discussion suite du projet ne nécessite pas winrm (Solution de déploiement par SSH / Powershell semble fonctionner)
+Si fonctionne pas pour la suite, risque possible
+
+```
+
+---
+

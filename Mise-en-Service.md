@@ -346,7 +346,7 @@ This will test if the SSH on Windows is working and adds the SSH Known Host Key 
 ##### Properties
 ```
 user : ansible 
-psw : Pa$$w0rd
+psw : Pa$$w0rd123
 description : ansible user
 Options: enable 
 - `Password never expires` disable 
@@ -354,7 +354,7 @@ Options: enable 
 - Add “ansible” user to “administrators” Group
 ```
 
-##### PS Command
+##### PowerShell Command
 ```
 New-LocalUser -Name "ansible" -Password (ConvertTo-SecureString "Passw0rd123" -AsPlainText -Force) -Description "ansible user" -PasswordNeverExpires:$false -UserMayNotChangePassword:$true; Add-LocalGroupMember -Group "Administrateurs" -Member "ansible"
 ```
