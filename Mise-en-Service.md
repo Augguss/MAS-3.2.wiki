@@ -287,6 +287,8 @@ Get-NetIPInterface | Format-Table
 # IP
 New-NetIPAddress -InterfaceIndex 12 -IPAddress 192.168.0.1 -PrefixLength 24 -DefaultGateway 192.168.0.5
 
+New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.0.0.13 -PrefixLength 24 -DefaultGateway 10.0.0.2
+
 # DNS
 Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses ("10.0.0.1","10.0.0.2")
 ```
@@ -442,4 +444,88 @@ changed: [WIN-OTM4ETEEIEM] => {
 }
 ```
 
+### Clone and Ping
+With the templates created the next test is to clone and ping trough ansible
+##### clone-and-ping.yaml
+```yaml
+---
+- hosts: proxmox
+  vars:
+    api_user: 'root@pam'
+    api_password: 'Pa$$w0rd'
+    api_host: 'MAS'
+    clone_name_srv: 'TemplateWindowsServer'
+    clone_name_cli: 'TemplateWindowsClient'
+    new_srv_name: 'CloneSrvTest'
+    new_cli_name: 'CloneCliTest'
+    node: 'MAS'
+  tasks:
+  - name: Clone VM Server with only source VM name - Linked Clone
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host: "{{ api_host }}"
+      clone: "{{ clone_name_srv }}" # The VM source
+      name: "{{ new_srv_name }}"  # The target VM name
+      node: "{{ node }}"
+      full: no
+  - name: Clone VM Cliente with only source VM name - Linked Clone
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host: "{{ api_host }}"
+      clone: "{{ clone_name_cli }}" # The VM source
+      name: "{{ new_cli_name }}"  # The target VM name
+      node: "{{ node }}"
+      full: no
+  - name: Pause for 30 sec to wait the linked clone
+    ansible.builtin.pause:
+      seconds: 30
+
+  - name: Start VM
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host    : "{{ api_host }}"
+      name        : "{{ new_srv_name }}"
+      node        : "{{ node }}"
+      state       : started
+  - name: Start VM
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host    : "{{ api_host }}"
+      name        : "{{ new_cli_name }}"
+      node        : "{{ node }}"
+      state       : started
+  - name: Pause for 2 minutes to wait the VM Start
+    ansible.builtin.pause:
+      minutes: 3
+- hosts: windows
+  tasks:
+  - name: test connection
+    ansible.windows.win_ping:
+
+```
+##### inventory.cfg - Physique
+```
+
+[ansiblectrl]
+10.229.37.201 ansible_user=cpnv
+
+[proxmox]
+10.229.37.200 ansible_user=root
+
+[windows]
+SRV-Template ansible_host=10.229.37.202
+Cli-Template ansible_host=10.229.37.203
+[windows:vars]
+ansible_user=ansible
+ansible_password=Passw0rd123
+ansible_connection=ssh
+ansible_shell_type=cmd
+```
+
+##### Output
+![](assets/Output.jpg)
 
