@@ -146,4 +146,32 @@ Si fonctionne pas pour la suite, risque possible
 ```
 
 ---
+### 11.03.2024
 
+```
+US ajoutés 
+Réseau en plus pour les VM
+Création de réseaux playbookisé
+
+Trouver amélioration pour les pauses, ansible when
+Gather Facts : no ?
+
+Modifier addresse IP templates, 10.0.0.0/24
+SRV-Template ansible_host=10.0.0.12
+Cli-Template ansible_host=10.0.0.13
+
+Add US : Réseau HS playbook
+
+Ajouter template serveur applicatif
+Clone à choix
+Template SRV-APP : 
+variable <SRV-NAME> : true/false
+0 service juste une IP
+
+NEW US : 
+Sortir variables, mettre dans un include puis éditer selon ce qui est voulu
+https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars_module.html
+
+Ajouter une carte de fusion de playbook, pour chaque sprint
+
+```

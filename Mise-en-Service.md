@@ -361,6 +361,10 @@ Options: enable 
 New-LocalUser -Name "ansible" -Password (ConvertTo-SecureString "Passw0rd123" -AsPlainText -Force) -Description "ansible user" -PasswordNeverExpires:$false -UserMayNotChangePassword:$true; Add-LocalGroupMember -Group "Administrateurs" -Member "ansible"
 ```
 
+### Windows Client
+L'instalation pour le Windows en interface graphique est un peu différent ...
+
+
 ### Ansible Controler VM
 
 ##### Install SSHPass
