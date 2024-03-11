@@ -362,7 +362,7 @@ New-LocalUser -Name "ansible" -Password (ConvertTo-SecureString "Passw0rd123" -A
 ```
 
 ### Windows Client
-L'instalation pour le Windows en interface graphique est un peu différent ...
+L'installation pour le Windows en interface graphique est un peu différent ...
 
 
 ### Ansible Controler VM
