@@ -1,5 +1,4 @@
 Documents de mise en service du projet.
-
 # Installation d'un Proxmox
 
 Une fois que l'installation est lancé un assistant va apparaître, on peut accepter la licence sans problème.
@@ -84,12 +83,6 @@ apt install sudo
 sudo usermod -aG sudo cpnv
 ```
 
-Update the machine :
-```
-sudo apt update
-sudo apt upgrade
-```
-
 Installation de openssh-server :
 ```
 sudo apt install openssh-server
@@ -113,77 +106,442 @@ Upgrade Ansible :
 pip install pip --upgrade
 ```
 
-## Playbook Windows server
+## Setup Ansible
+#### Create API Token
 
-Setup Template 
+To generate an API Token for Proxmox in the Proxmox Web UI go to Datacenter -> Permissions -> API Token -> Add .
 
-Changement de l'ip :
+![image-20240217185303311](assets/image-20240217185303311.png)
+
+```
+root@pam!API_MAS_Token
+6e6226a1-7921-49ac-9217-51ef0c6b5779
+(DGS Local Secret)
+```
+#### Keygen sur machine ansible
+
+```
+[Input]
+ssh-keygen
+
+[Output]
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/cpnv/.ssh/id_rsa):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/cpnv/.ssh/id_rsa
+Your public key has been saved in /home/cpnv/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:Pi8wbTZbSxPjy3dS0w4Ag3mJC1QI6H05vqg/uaCZ4dM cpnv@Ansible
+The key's randomart image is:
++---[RSA 3072]----+
+|   ..o.o.+ .     |
+|  .   o + =      |
+| . .   o o o     |
+|  . . + . o .    |
+|     o oS. o . . |
+|      +.= =   + .|
+|. o  o *o* + . + |
+|.* E+ . oo+ o . .|
+|+.oooo   ... o   |
++----[SHA256]-----+
+```
+
+#### Move Pub Key To Client 
+```
+Ansible Client = VM Proxmox
+
+[Input]
+ssh-copy-id root@10.0.0.10
+
+[Test]
+Test ssh root@10.0.0.10
+
+[OK]
+Ok if no password needed
+```
+
+#### Create inventory file
+```
+[inventory.cfg - Add file and content]
+
+[myhosts]
+10.0.0.10 ansible_user=root
+
+[Input]
+ansible myhosts -m ping -i inventory.cfg
+
+[Output]
+cpnv@Ansible:~$ ansible myhosts -m ping -i inventory.cfg
+10.0.0.10 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+cpnv@Ansible:~$
+
+```
+
+#### Check Ansible Installed Modules List
+```
+[Input]
+ansible-galaxy collection list
+
+[Output]
+cpnv@Ansible:~$ ansible-galaxy collection list
+
+# /home/cpnv/.local/lib/python3.9/site-packages/ansible_collections
+Collection                    Version
+----------------------------- -------
+amazon.aws                    6.5.0
+ansible.netcommon             5.3.0
+ansible.posix                 1.5.4
+...
+vyos.vyos                     4.1.0
+wti.remote                    1.0.5
+cpnv@Ansible:~$
+
+```
+
+#### Add Proxmoxer Module and Update
+```
+[ON PROXMOX VM]
+apt-get update
+apt install pip
+pip install proxmoxer
+```
+
+### Test : Launch Playbook on Proxmox
+
+```
+Proxmox is the Ansible Host/Client
+
+[Input]
+ansible-playbook playbook_test.yaml -i inventory.cfg
+```
+
+### Test Ping Ansible Hosts with Inventory File
+```
+ansible myhosts -m ping -i inventory.cfg
+```
+### Base Files
+
+##### playbook_test.yaml
+```yaml
+---
+- hosts: all
+  vars:
+    api_password: 'Pa$$w0rd'
+  tasks:
+  # Clone VM with source vmid and target newid and raw format
+  - name: List VMs on Host
+    community.general.proxmox_vm_info:
+      api_host: MAS
+      api_user: root@pam
+      api_password: Pa$$w0rd
+      api_token_id: root@pam!API_MAS_Token
+      api_token_secret: 6e6226a1-7921-49ac-9217-51ef0c6b5779
+      node: MAS
+```
+
+##### inventory.cfg
+```
+[myhosts]
+10.0.0.10 ansible_user=root
+```
+
+##### Ouput on succès
+```
+[Output]
+cpnv@Ansible:~$ ansible-playbook playbook_test.yaml -i inventory.cfg
+
+PLAY [all] *****************************************************************************************************************************************
+
+TASK [Gathering Facts] *****************************************************************************************************************************
+ok: [10.0.0.10]
+
+TASK [List VMs on Host] ****************************************************************************************************************************
+ok: [10.0.0.10]
+
+PLAY RECAP *****************************************************************************************************************************************
+10.0.0.10                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+cpnv@Ansible:~$
+
+*No Info about VM's*
+
+```
+
+## Setup Windows Clients
+
+### Windows Server
+> Setup before making it a template
+
+#### Setup IP Config PowerShell
+
+```
+Get-NetIPInterface | Format-Table
+
+# IP
+New-NetIPAddress -InterfaceIndex 12 -IPAddress 192.168.0.1 -PrefixLength 24 -DefaultGateway 192.168.0.5
+
+New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.0.0.13 -PrefixLength 24 -DefaultGateway 10.0.0.2
+
+# DNS
+Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses ("10.0.0.1","10.0.0.2")
 ```
 
 ```
+[Remove Commands if needed]
 
-Ajout des rôles :
-```
-Install-WindowsFeature DHCP -IncludeManagementTools
-Install-WindowsFeature DNS -IncludeManagementTools
-Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
-```
+# Remove IP
+Remove-NetIPAddress -IPAddress 192.168.0.1 -DefaultGateway 192.168.0.5
 
-```
-Get-NetIPInterface
-
-Index 4 Ethernet IPv4
+# Remove DNS
+Remove-NetRoute -NextHop "192.168.0.1"
+Set-DnsClientServerAddress -InterfaceIndex 12 -ResetServerAddresses
 ```
 
-## Preparation pour le client windows 
+#### Firewall Management PowerShell
+##### Enable / Disable
+```
+[Firewall Status]
+Get-NetFirewallProfile | Format-Table Name, Enabled
+
+# Disable
+Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled False
+
+# Enable
+Set-NetFirewallProfile -Profile Domain, Public, Private -Enabled True
+```
+
+##### Add Rule
+```
+# Add ICMPv4 Rule
+New-NetFirewallRule -Name 'ICMPv4'
+
+# Rule Status 
+Get-NetFirewallRule | Where-Object Name -Like 'ICMPv4'
+```
+
+#### Add SSH Service to Windows Server
 
 ```
-# Upgarde Powershell in 5.1 and .Net Framwork
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$url = "https://raw.githubusercontent.com/jborean93/ansible-windows/master/scripts/Upgrade-PowerShell.ps1"
-$file = "$env:temp\Upgrade-PowerShell.ps1"
-$username = "Administrator"
-$password = "Password"
+Add-WindowsCapability -Online -Name OpenSSH.Server
+Set-Service sshd -StartupType Automatic
+Set-Service ssh-agent -StartupType Automatic
+Start-Service sshd
+Start-Service ssh-agent
+```
 
-(New-Object -TypeName System.Net.WebClient).DownloadFile($url, $file)
-Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force
+##### Test SSH from Ansible VM to Windows
+```
+ssh Administrateur@10.0.0.12
+> Yes
 
-&$file -Version 5.1 -Username $username -Password $password -Verbose
+This will test if the SSH on Windows is working and adds the SSH Known Host Key to Ansible VM for future use
+```
 
-#Set Execution Policy to default
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Force
+#### Add User "ansible" on Windows with PowerShell
+##### Properties
+```
+user : ansible 
+psw : Pa$$w0rd123
+description : ansible user
+Options: enable 
+- `Password never expires` disable 
+- `User must change password at next logon
+- Add “ansible” user to “administrators” Group
+```
 
-#Remove auto-Logon
-$reg_winlogon_path = "HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon"
-Set-ItemProperty -Path $reg_winlogon_path -Name AutoAdminLogon -Value 0
-Remove-ItemProperty -Path $reg_winlogon_path -Name DefaultUserName -ErrorAction SilentlyContinue
-Remove-ItemProperty -Path $reg_winlogon_path -Name DefaultPassword -ErrorAction SilentlyContinue
+##### PowerShell Command
+```
+New-LocalUser -Name "ansible" -Password (ConvertTo-SecureString "Passw0rd123" -AsPlainText -Force) -Description "ansible user" -PasswordNeverExpires:$false -UserMayNotChangePassword:$true; Add-LocalGroupMember -Group "Administrateurs" -Member "ansible"
+```
 
-Create a new certificate 
+### Windows Client
+L'installation pour le Windows en interface graphique est un peu différent ...
 
-New-SelfSignedCertificate -DnsName "server.domain.test" -CertStoreLocation "cert:\LocalMachine\My"
 
+### Ansible Controler VM
+
+##### Install SSHPass
+```
+sudo apt install sshpass
+```
+
+##### Setup Inventory for Windows
+```
+cpnv@Ansible:~$ nano inventory.cfg
+
+[windows]
+WIN-OTM4ETEEIEM ansible_host=10.0.0.12
+[windows:vars]
+ansible_user=ansible
+ansible_password=Passw0rd123
+ansible_connection=ssh
+ansible_shell_type=cmd
 
 ```
+
+##### Windows Playbook Test - Ping
+```
+cpnv@Ansible:~$ nano playbook_test.yaml
+
+---
+- hosts: windows
+  vars:
+    api_user: 'root@pam'
+    api_password: 'Pa$$w0rd'
+  tasks:
+  - name: win_ping module demo
+  hosts: windows
+  become: false
+  gather_facts: false
+  tasks:
+    - name: test connection
+      ansible.windows.win_ping:
+
+```
+
+```
+Execute command :
+ansible-playbook -i inventory.cfg playbook_test.yaml
+```
+
+```
+[Output]
+
+cpnv@Ansible:~$ ansible-playbook -i inventory.cfg playbook_test.yaml
+[WARNING]: While constructing a mapping from /home/cpnv/playbook_test.yaml, line 2, column 3, found a
+duplicate dict key (hosts). Using last defined value only.
+[WARNING]: While constructing a mapping from /home/cpnv/playbook_test.yaml, line 2, column 3, found a
+duplicate dict key (tasks). Using last defined value only.
+
+PLAY [windows] *******************************************************************************************
+
+TASK [test connection] ***********************************************************************************
+ok: [WIN-OTM4ETEEIEM]
+
+PLAY RECAP ***********************************************************************************************
+WIN-OTM4ETEEIEM            : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+---------------------------------------------------------------------------------------------
+
+```
+
+```
+Execute command with verbose for more details
+ansible-playbook -i inventory.cfg playbook_test.yaml -vvvv
+```
+
+```
+[Output with verbose will show ansible actions (ping,change hostname, ...)]
+
+changed: [WIN-OTM4ETEEIEM] => {
+    "changed": true,
+    "elapsed": 87,
+    "rebooted": true,
+    "unreachable": false
+}
+```
+
+### Clone and Ping
+With the templates created the next test is to clone and ping trough ansible
+##### clone-and-ping.yaml
+```yaml
+---
+- hosts: proxmox
+  vars:
+    api_user: 'root@pam'
+    api_password: 'Pa$$w0rd'
+    api_host: 'MAS'
+    clone_name_srv: 'TemplateWindowsServer'
+    clone_name_cli: 'TemplateWindowsClient'
+    new_srv_name: 'CloneSrvTest'
+    new_cli_name: 'CloneCliTest'
+    node: 'MAS'
+  tasks:
+  - name: Clone VM Server with only source VM name - Linked Clone
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host: "{{ api_host }}"
+      clone: "{{ clone_name_srv }}" # The VM source
+      name: "{{ new_srv_name }}"  # The target VM name
+      node: "{{ node }}"
+      full: no
+  - name: Clone VM Cliente with only source VM name - Linked Clone
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host: "{{ api_host }}"
+      clone: "{{ clone_name_cli }}" # The VM source
+      name: "{{ new_cli_name }}"  # The target VM name
+      node: "{{ node }}"
+      full: no
+  - name: Pause for 30 sec to wait the linked clone
+    ansible.builtin.pause:
+      seconds: 30
+
+  - name: Start VM
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host    : "{{ api_host }}"
+      name        : "{{ new_srv_name }}"
+      node        : "{{ node }}"
+      state       : started
+  - name: Start VM
+    community.general.proxmox_kvm:
+      api_user: "{{ api_user }}"
+      api_password: "{{ api_password }}"
+      api_host    : "{{ api_host }}"
+      name        : "{{ new_cli_name }}"
+      node        : "{{ node }}"
+      state       : started
+  - name: Pause for 2 minutes to wait the VM Start
+    ansible.builtin.pause:
+      minutes: 3
+- hosts: windows
+  tasks:
+  - name: test connection
+    ansible.windows.win_ping:
+
+```
+##### inventory.cfg - Physique
+```
+
+[ansiblectrl]
+10.229.37.201 ansible_user=cpnv
+
+[proxmox]
+10.229.37.200 ansible_user=root
+
+[windows]
+SRV-Template ansible_host=10.229.37.202
+Cli-Template ansible_host=10.229.37.203
+[windows:vars]
+ansible_user=ansible
+ansible_password=Passw0rd123
+ansible_connection=ssh
+ansible_shell_type=cmd
+```
+
+##### Output
+![](assets/Output.jpg)
+
 ## Install SSH on Windows Client
 
 Dans les setting de la vm client il faut se rendre dans les fonctionnalités facultatives et cliquer sur "Ajouter une fonctionnalité"
-
 ![InstallAnsible3](assets/ssh_setup.png)
-
 On peut ensuite taper "SSH" dans la barre de recherche, sélectionner les deux fonctionnalités que l'on souhaite et cliquer sur "Installer".
-
 ![InstallAnsible3](assets/ssh_setup2.png)
-
 On peut ensuite attendre que la fonctionnalité s'installe.
-
 ![InstallAnsible3](assets/ssh_setup3.png)
-
 Dans le gestionnaire de services, il faut rechercher les services ssh.
-
 ![InstallAnsible3](assets/ssh_setup4.png)
-
 Et mettre les services en démarrage "Automatique".
-
-![InstallAnsible3](assets/ssh_setup5.png)
-
+[InstallAnsible3](assets/ssh_setup5.png)
