@@ -373,7 +373,7 @@ On peut ensuite attendre que la fonctionnalité s'installe.
 Dans le gestionnaire de services, il faut rechercher les services ssh.
 ![InstallAnsible3](assets/ssh_setup4.png)
 Et mettre les services en démarrage "Automatique".
-[InstallAnsible3](assets/ssh_setup5.png)
+![InstallAnsible3](assets/ssh_setup5.png)
 
 ### Ansible Controler VM
 
