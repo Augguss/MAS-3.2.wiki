@@ -362,8 +362,18 @@ New-LocalUser -Name "ansible" -Password (ConvertTo-SecureString "Passw0rd123" -A
 ```
 
 ### Windows Client
-L'installation pour le Windows en interface graphique est un peu différent ...
+L'installation pour le Windows en interface graphique est un peu différente
 
+Dans les setting de la machine client il faut se rendre dans les fonctionnalités facultatives et cliquer sur "Ajouter une fonctionnalité"
+![InstallAnsible3](assets/ssh_setup.png)
+On peut ensuite taper "SSH" dans la barre de recherche, sélectionner les deux fonctionnalités que l'on souhaite et cliquer sur "Installer".
+![InstallAnsible3](assets/ssh_setup2.png)
+On peut ensuite attendre que la fonctionnalité s'installe.
+![InstallAnsible3](assets/ssh_setup3.png)
+Dans le gestionnaire de services, il faut rechercher les services ssh.
+![InstallAnsible3](assets/ssh_setup4.png)
+Et mettre les services en démarrage "Automatique".
+[InstallAnsible3](assets/ssh_setup5.png)
 
 ### Ansible Controler VM
 
@@ -533,15 +543,3 @@ ansible_shell_type=cmd
 ##### Output
 ![](assets/Output.jpg)
 
-## Install SSH on Windows Client
-
-Dans les setting de la vm client il faut se rendre dans les fonctionnalités facultatives et cliquer sur "Ajouter une fonctionnalité"
-![InstallAnsible3](assets/ssh_setup.png)
-On peut ensuite taper "SSH" dans la barre de recherche, sélectionner les deux fonctionnalités que l'on souhaite et cliquer sur "Installer".
-![InstallAnsible3](assets/ssh_setup2.png)
-On peut ensuite attendre que la fonctionnalité s'installe.
-![InstallAnsible3](assets/ssh_setup3.png)
-Dans le gestionnaire de services, il faut rechercher les services ssh.
-![InstallAnsible3](assets/ssh_setup4.png)
-Et mettre les services en démarrage "Automatique".
-[InstallAnsible3](assets/ssh_setup5.png)
