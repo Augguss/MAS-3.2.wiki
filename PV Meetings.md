@@ -175,3 +175,27 @@ https://docs.ansible.com/ansible/latest/collections/ansible/builtin/include_vars
 Ajouter une carte de fusion de playbook, pour chaque sprint
 
 ```
+
+---
+### 18.03.2024
+
+```
+Carte Add Client to Domaine
+Changement de serveur
+
+Ajouter commentaires au fichier vars.yaml
+
+*Sprint 5*
+US playbook fusioné - quel résultat final attendu
+US New Serveur Physique
+US Changer IP réseau Host-Only + new VMBR
+
+Créer VMBR
+Migrer machines VMBR1 -> VMBR H-O
+Changer IP
+
+Examen individuel Semaine COM - Questions Infra
+
+Faire coresspondre les tâches US aux Stand Up Meetings, savoir qui a fait quoi
+
+```

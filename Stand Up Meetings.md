@@ -16,9 +16,11 @@ SUM = Stand Up Meetings
 
 #### Semaine 26.02.2024
 
-| SUM | Sprint 2 - 26.02.2024                               | Sprint 2 - 28.02.2024                                                                          |
-| --- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| DGS | IceScrum Work + Tests Ansible change IP after clone | Tests et recherches WinRM, Windows Ansible Host, SSH OK WINRM NOK, playbook change hostname OK |
-| ARC | Config Template + Config Début Recherches DHCP      | Install Ansible Proxmox Physique, test config domaine playbook                                 |
-| DBY | Config Template + Clones                            | Tests et recherches WinRM                                                                      |
+| SUM | Sprint 2 - 26.02.2024                           | Sprint 2 - 28.02.2024                                                                          |
+| --- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| DGS | IceScrum  + Tests Ansible change IP after clone | Tests et recherches WinRM, Windows Ansible Host, SSH OK WINRM NOK, playbook change hostname OK |
+| ARC | Config Template + Config Début Recherches DHCP  | Install Ansible Proxmox Physique, test config domaine playbook                                 |
+| DBY | Config Template + Clones                        | Tests et recherches WinRM                                                                      |
+
+#### Semaine 
 
