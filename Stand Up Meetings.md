@@ -35,7 +35,7 @@ SUM = Stand Up Meetings
 | SUM | Sprint 4 - 11.03.2024                                                                         | Sprint 4 - 13.03.2024                                                          |
 | --- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | DGS | IceScrum / PV <br>Tests sur la machine locale pour la configuration AD / DHCP en playbook<br> | 18 Deployement SRV-APP - Test Playbook<br>7 Configuration de l'AD par playbook |
-| ARC |                                                                                               | Ajout d'un réseau de déploiement au Proxmox : 10.0.0.0/24                      |
+| ARC | Ajout d'un réseau de déploiement au Proxmox : 10.0.0.0/24                                     | Malade                                                                         |
 | DBY | 17 Template SRV-APP                                                                           | 16 IP Fixe                                                                     |
 | JBR | Mise en place de l'infrastructure en local sur pc portable                                    | 14 Réseau Final en Playbook                                                    |
 
