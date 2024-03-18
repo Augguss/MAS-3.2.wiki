@@ -198,4 +198,8 @@ Examen individuel Semaine COM - Questions Infra
 
 Faire coresspondre les tâches US aux Stand Up Meetings, savoir qui a fait quoi
 
+Stockage : Nouveau Storage
+Refaire les clones des machines originales -> Stocker dans le nouveau disques
+Hardware > Select Disk > Disk Action > Move storage
+
 ```
