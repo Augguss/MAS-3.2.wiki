@@ -287,6 +287,8 @@ Get-NetIPInterface | Format-Table
 # IP
 New-NetIPAddress -InterfaceIndex 12 -IPAddress 192.168.0.1 -PrefixLength 24 -DefaultGateway 192.168.0.5
 
+New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.0.0.13 -PrefixLength 24 -DefaultGateway 10.0.0.2
+
 # DNS
 Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses ("10.0.0.1","10.0.0.2")
 ```
