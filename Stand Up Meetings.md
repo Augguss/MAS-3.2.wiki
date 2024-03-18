@@ -22,5 +22,37 @@ SUM = Stand Up Meetings
 | ARC | Config Template + Config Début Recherches DHCP  | Install Ansible Proxmox Physique, test config domaine playbook                                 |
 | DBY | Config Template + Clones                        | Tests et recherches WinRM                                                                      |
 
-#### Semaine 
+#### Semaine 04.03.2024
 
+| SUM | Sprint 3 - 04.03.2024 | Sprint 3 - 06.03.2024                                                                                                      |
+| --- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| DGS | Malade                | 12 Deployement Serveur / 13 Deployement machine<br>Tests et succès déploiement des premiers clones sur le proxmox physique |
+| ARC |                       |                                                                                                                            |
+| DBY |                       |                                                                                                                            |
+
+#### Semaine 11.03.2024
+
+| SUM | Sprint 4 - 11.03.2024                                                                         | Sprint 4 - 13.03.2024                                                          |
+| --- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| DGS | IceScrum / PV <br>Tests sur la machine locale pour la configuration AD / DHCP en playbook<br> | 18 Deployement SRV-APP - Test Playbook<br>7 Configuration de l'AD par playbook |
+| ARC |                                                                                               | Ajout d'un réseau de déploiement au Proxmox : 10.0.0.0/24                      |
+| DBY | 17 Template SRV-APP                                                                           | 16 IP Fixe                                                                     |
+| JBR | Mise en place de l'infrastructure en local sur pc portable                                    | 14 Réseau Final en Playbook                                                    |
+
+#### Semaine 18.03.2024
+
+| SUM | Sprint 5 - 18.03.2024                                                                                             | Sprint 5 - 20.03.2024 |
+| --- | ----------------------------------------------------------------------------------------------------------------- | --------------------- |
+| DGS | IceScrum / PV <br>8 Configuration du DHCP par playbook<br>Tests sur le srv physique du playbook fusioné : NOK<br> |                       |
+| ARC |                                                                                                                   |                       |
+| DBY | 16 IP Fixe                                                                                                        |                       |
+| JBR | 14 Réseau Final en Playbook                                                                                       |                       |
+
+#### Semaine 25.03.2024
+
+| SUM | Sprint 6 - 25.03.2024 | Sprint 6 - 27.03.2024 |
+| --- | --------------------- | --------------------- |
+| DGS |                       |                       |
+| ARC |                       |                       |
+| DBY |                       |                       |
+| JBR |                       |                       |
