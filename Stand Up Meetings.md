@@ -44,9 +44,9 @@ SUM = Stand Up Meetings
 | SUM | Sprint 5 - 18.03.2024                                                                                             | Sprint 5 - 20.03.2024                |
 | --- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | DGS | IceScrum / PV <br>8 Configuration du DHCP par playbook<br>Tests sur le srv physique du playbook fusioné : NOK<br> | 8 Configuration du DHCP par playbook |
-| ARC | 8 Configuration du DHCP par playbook - Test sans playbook                                                         |                                      |
-| DBY | 16 IP Fixe                                                                                                        |                                      |
-| JBR | 14 Réseau Final en Playbook                                                                                       |                                      |
+| ARC | 8 Configuration du DHCP par playbook - Tests powershell sans playbook : OK                                        | 14 Réseau Final en Playbook          |
+| DBY | 16 IP Fixe                                                                                                        | 16 IP Fixe                           |
+| JBR | 14 Réseau Final en Playbook                                                                                       | 14 Réseau Final en Playbook          |
 
 #### Semaine 25.03.2024
 
