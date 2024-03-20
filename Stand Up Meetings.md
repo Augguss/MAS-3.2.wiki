@@ -24,11 +24,11 @@ SUM = Stand Up Meetings
 
 #### Semaine 04.03.2024
 
-| SUM | Sprint 3 - 04.03.2024 | Sprint 3 - 06.03.2024                                                                                                      |
-| --- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| DGS | Malade                | 12 Deployement Serveur / 13 Deployement machine<br>Tests et succès déploiement des premiers clones sur le proxmox physique |
-| ARC |                       |                                                                                                                            |
-| DBY |                       |                                                                                                                            |
+| SUM | Sprint 3 - 04.03.2024                        | Sprint 3 - 06.03.2024                                                                                                      |
+| --- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| DGS | Malade                                       | 12 Deployement Serveur / 13 Deployement machine<br>Tests et succès déploiement des premiers clones sur le proxmox physique |
+| ARC | 4 Création d'un Template Windows Server 2022 | 4 Création d'un Template Windows Server 2022                                                                               |
+| DBY | 5 Création d'un Template Windows Client 22H2 | 5 Création d'un Template Windows Client 22H2                                                                               |
 
 #### Semaine 11.03.2024
 
@@ -41,12 +41,12 @@ SUM = Stand Up Meetings
 
 #### Semaine 18.03.2024
 
-| SUM | Sprint 5 - 18.03.2024                                                                                             | Sprint 5 - 20.03.2024 |
-| --- | ----------------------------------------------------------------------------------------------------------------- | --------------------- |
-| DGS | IceScrum / PV <br>8 Configuration du DHCP par playbook<br>Tests sur le srv physique du playbook fusioné : NOK<br> |                       |
-| ARC | 8 Configuration du DHCP par playbook - Test sans playbook                                                         |                       |
-| DBY | 16 IP Fixe                                                                                                        |                       |
-| JBR | 14 Réseau Final en Playbook                                                                                       |                       |
+| SUM | Sprint 5 - 18.03.2024                                                                                             | Sprint 5 - 20.03.2024                |
+| --- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| DGS | IceScrum / PV <br>8 Configuration du DHCP par playbook<br>Tests sur le srv physique du playbook fusioné : NOK<br> | 8 Configuration du DHCP par playbook |
+| ARC | 8 Configuration du DHCP par playbook - Test sans playbook                                                         |                                      |
+| DBY | 16 IP Fixe                                                                                                        |                                      |
+| JBR | 14 Réseau Final en Playbook                                                                                       |                                      |
 
 #### Semaine 25.03.2024
 
