@@ -543,3 +543,28 @@ ansible_shell_type=cmd
 ##### Output
 ![](assets/Output.jpg)
 
+### Ajouter du stockage au Proxmox
+
+```
+- Ajouter le disque physique 
+- Reboot le serveur
+```
+
+Depuis l'interface web aller sur : Datacenter > MAS > Disks > LVM-Thin
+![](assets/image-20240320141447108.png)
+
+Créer un nouveau pool
+![](assets/image-20240320141540398.png)
+
+Le nouveau stockage apparait sur le menu de gauche
+![](assets/image-20240320141731229.png)
+
+#### Déplacer Templates dans le nouveau stockage
+Etant donné que on utilise des clones liés, on doit déplacer les templates dans le nouveau stockage on les clones liés seront deployés.
+Si on fait des full clone, on pourrait préciser dans le playbook quel stockage utiliser.
+
+Pour les déplacer on ce rend dans : [TemplateName] > Hardware > LMB sur le disque > Disk Action > Move Storage
+
+![](assets/image-20240320143848599.png)
+
+![](assets/image-20240320144230925.png)
