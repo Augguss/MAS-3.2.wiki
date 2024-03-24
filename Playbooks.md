@@ -286,7 +286,7 @@ Start playbooks with : `ansible-playbook -i inventory.cfg change-ip.yaml -vv`
   vars_files:
     - vars2.yaml
   tasks:
-  - name: Chnage ip for machine
+  - name: Change ip for machine
     ansible.windows.win_powershell:
       script: |
         New-NetIPAddress -InterfaceIndex {{ip_index_server}} -IPAddress {{ip_address_server}} -PrefixLength {{ip_mask_server}} -DefaultGateway {{ip_gateway_server}} -Confirm:$false
