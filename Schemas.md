@@ -1,15 +1,16 @@
-Welcome to the MAS-3.2 wiki!
+### Schéma logique et physique
+> Infrastructure réele avec serveur proxmox physique
 
-Schéma Phsyique + Logique
-- Local et SRV CPNV
+#### Logique
+![](assets/Schema-logique%201.png)
+#### Physique
+![](assets/schema_physique.png)
 
-OLD:
+---
+
+##### Vieux Schémas
 
 ![Schema-logique](./assets/Schema-logique.png)
-
-
-
-Actual:
 
 ![schema_resau](./assets/schema_resau.png)
 
