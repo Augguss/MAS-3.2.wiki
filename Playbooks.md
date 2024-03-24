@@ -50,7 +50,7 @@ cpnv@Ansible:~$
 
 Start playbooks with : `ansible-playbook -i inventory.cfg -i inventory2.cfg master.yaml -vv`
 ##### master.yaml
-```
+```yaml
 ---
 ###################################################################################
 # Purpose       :   Master Playbook for MAS 3.2
