@@ -304,6 +304,17 @@ Start playbooks with : `ansible-playbook -i inventory.cfg change-ip.yaml -vv`
         Start-Sleep -Seconds 10
 ```
 
+vars2.yml
+```
+ip_address_server: 10.0.0.34
+ip_address_app: 10.0.0.35
+ip_mask: 24
+ip_dns: 10.0.0.51
+ip_index: 5
+ip_gateway: 10.0.0.11
+ip_address_app: 10.0.0.35
+```
+
 ### Debug and unfinished functions
 
 ##### DHCP with variables
