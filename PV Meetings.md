@@ -203,3 +203,11 @@ Refaire les clones des machines originales -> Stocker dans le nouveau disques
 Hardware > Select Disk > Disk Action > Move storage
 
 ```
+
+---
+### 25.03.2024
+
+```
+Discussion sur le projet
+Démo de M.Willamoz de son infrastructure
+```
