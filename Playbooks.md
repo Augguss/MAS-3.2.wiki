@@ -281,15 +281,26 @@ ansible_shell_type=cmd
 Start playbooks with : `ansible-playbook -i inventory.cfg change-ip.yaml -vv`
 ```yaml
 ---
-- hosts: wincli
+- hosts: winapp
   gather_facts: no
   vars_files:
     - vars2.yaml
   tasks:
-  - name: Change ip for machine
+  - name: Chnage ip for server app
     ansible.windows.win_powershell:
       script: |
-        New-NetIPAddress -InterfaceIndex {{ip_index_server}} -IPAddress {{ip_address_server}} -PrefixLength {{ip_mask_server}} -DefaultGateway {{ip_gateway_server}} -Confirm:$false
+        New-NetIPAddress -InterfaceIndex {{ip_index}} -IPAddress {{ip_address_app}} -PrefixLength {{ip_mask}} -DefaultGateway {{ip_gateway}} -Confirm:$false
+        Start-Sleep -Seconds 10
+
+- hosts: wserver
+  gather_facts: no
+  vars_files:
+    - vars2.yaml
+  tasks:
+  - name: Chnage ip for server windows
+    ansible.windows.win_powershell:
+      script: |
+        New-NetIPAddress -InterfaceIndex {{ip_index}} -IPAddress {{ip_address_server}} -PrefixLength {{ip_mask}} -DefaultGateway {{ip_gateway}} -Confirm:$false
         Start-Sleep -Seconds 10
 ```
 
